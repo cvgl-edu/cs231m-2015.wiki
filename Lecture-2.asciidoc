@@ -22,16 +22,16 @@ To create a new Android Application Project, in Eclipse choose
 File -> New -> Android Applicatipn Project. Fill the wizard out with the
 following values for an application using Android 5.0 SDK APIs:
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep1.png["New Android App", 75%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep1.png["New Android App", 60%]
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep2.png["New Android App", 75%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep2.png["New Android App", 60%]
 
 After the second screen, click Finish to have the wizard generate your
 skeleton code.
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidProject.png["New Android Project", 75%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidProject.png["New Android Project", 60%]
 
-Take a look at the AndroidManifest.xml
+Take a look at the AndroidManifest.xml, it describes your application.
 
 [code,xml,numbered]
 -------------------------------
@@ -60,11 +60,11 @@ An Activity contains your user interface components. We will now create a very
 simple Activity that we will launch on the device to show the text "Hello Android!".
 Go to File -> New -> Class and create new class that derives from android.app.Activity:
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewActivityClass.png["New Activity Class", 75%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewActivityClass.png["New Activity Class", 50%]
 
 Now, open the newly created java source file, and add the following code:
 
-[source,java,numbered]
+[source,java]
 -------------------------------
 public class HelloAndroidActivity extends Activity {
 
@@ -79,4 +79,43 @@ public class HelloAndroidActivity extends Activity {
 }
 -------------------------------
 
-Save the file.
+Save the file, and launch the application.
+
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NoLauncherActivityFound.png["New Activity Class", 50%]
+
+The Activity was compiled, but the Android Package Manager doesn't know what
+the entry point of our application is. We define the entry point with an
+intent filter in the AndroidManifest.xml:
+
+[source,xml]
+-------------------------------
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="edu.stanford.cs231m"
+    android:versionCode="1"
+    android:versionName="1.0" >
+
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="21" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme" >
+
+        <activity android:name="HelloAndroidActivity" android:label="@string/app_name" android:screenOrientation="landscape">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
+-------------------------------
+
+Launch the application again, what happened? The Application is not responding,
+which means it has crashed. We will launch now with the debugger to see if
+we can get further insight on what is going on.
