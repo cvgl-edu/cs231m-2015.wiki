@@ -2,19 +2,14 @@
 
 In this lecture we will cover the basics of Android development. We will:
 
-1. Create a new Android Application project.
+1. Create a new Android Application project, add an activity, launch the activity
+and debug.
 
-2. Create an Activity.
+2. Create a basic UI with buttons and post messages to logcat.
 
-3. Launch the Activity on the device.
+3. Create and write to a log file.
 
-4. Debug the Activity.
-
-5. Create a basic UI with buttons and post messages to logcat.
-
-6. Create and write to a log file.
-
-7. Launch long tasks to run asynchronously.
+4. Launch long tasks to run asynchronously.
 
 ## Create a new Android Application Project
 
@@ -33,7 +28,7 @@ image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidProje
 
 Take a look at the AndroidManifest.xml, it describes your application.
 
-[code,xml,numbered]
+[source,xml]
 -------------------------------
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="edu.stanford.cs231m"
@@ -119,3 +114,28 @@ intent filter in the AndroidManifest.xml:
 Launch the application again, what happened? The Application is not responding,
 which means it has crashed. We will launch now with the debugger to see if
 we can get further insight on what is going on.
+
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_DebuggerStack.png["Debugger stack", 75%]
+
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_DebuggerVariables.png["Debugger variables", 75%]
+
+We forgot to call the parent class from the onCreate method. We shall add it
+and try again:
+
+
+[source,java]
+-------------------------------
+public class HelloAndroidActivity extends Activity {
+
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+
+		TextView txtView = new TextView(this);
+		txtView.setText("Hello Android!");
+		setContentView(txtView);
+
+    super.onCreate(savedInstanceState);
+	}
+
+}
+-------------------------------
