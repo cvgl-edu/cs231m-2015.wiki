@@ -11,7 +11,7 @@ and debug.
 
 4. Launch long tasks to run asynchronously.
 
-## Create a new Android Application Project
+## Part 1: Create a new Android Application Project
 
 To create a new Android Application Project, in Eclipse choose
 File -> New -> Android Applicatipn Project. Fill the wizard out with the
@@ -49,7 +49,7 @@ Take a look at the AndroidManifest.xml, it describes your application.
 </manifest>
 -------------------------------
 
-## Create an Activity
+### Create an Activity
 
 An Activity contains your user interface components. We will now create a very
 simple Activity that we will launch on the device to show the text "Hello Android!".
@@ -140,7 +140,7 @@ public class HelloAndroidActivity extends Activity {
 }
 -------------------------------
 
-## Add UI elements using layouts
+## Part 2: Add UI elements using layouts
 
 We will now create a set of layouts to arrange a pair of buttons and the text view.
 
@@ -183,6 +183,9 @@ We will now create a set of layouts to arrange a pair of buttons and the text vi
 -------------------------------
 
 And modify the onCreate method to:
+1. Add references to the elements in the layout
+2. Add event handlers.
+3. Print to the Android Log.
 
 [source,java]
 -------------------------------
@@ -236,4 +239,100 @@ public class HelloAndroidActivity extends Activity {
 		super.onCreate(settings);
 	}
 }
+-------------------------------
+
+## Part 3: Write to a log file
+
+First, we are going to create a method to create a log file. Pay attention
+to how we find where to create the file, and then print to the log the file
+location.
+
+[source,java]
+-------------------------------
+private BufferedWriter openLogFile()
+	{
+
+		File appExternalDir = new File( Environment.getExternalStorageDirectory(),
+				"HelloAndroid");
+
+		if ( !appExternalDir.exists() )
+		{
+			if ( appExternalDir.mkdirs() )
+			{
+				Log.i(TAG, "External storage directory created: " + appExternalDir.toString() );
+			}
+			else
+			{
+				Log.e(TAG, "Failed to create directory " + appExternalDir.toString() );
+				return null;
+			}
+		}
+
+		File logFile = new File( appExternalDir, "log.txt");
+
+		BufferedWriter writer = null;
+		try {
+			 writer = new BufferedWriter( new FileWriter(logFile));
+       Log.i(TAG, "Created log file" + logFile);
+		} catch (IOException e) {
+			Log.e(TAG, "Failed to create file " + logFile.toString() );
+			return null;
+		}
+
+		return writer;
+	}
+-------------------------------
+
+Now we are going to add a method to print to the log file
+
+[source,java]
+-------------------------------
+private void logMessage( String message )
+{
+  if ( mLogWriter != null )
+  {
+    try {
+      mLogWriter.write(message);
+      mLogWriter.newLine();
+      mLogWriter.flush();
+    } catch (IOException e) {
+      Log.e(TAG, "Failed to write to log file");
+    }
+
+  }
+}
+-------------------------------
+
+In the AndroidManifest.xml, you will need to request permission to access
+the external storage.
+
+[source,xml]
+-------------------------------
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="edu.stanford.cs231m"
+    android:versionCode="1"
+    android:versionName="1.0" >
+
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="21" />
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme" >
+
+        <activity android:name="HelloAndroidActivity" android:label="@string/app_name" android:screenOrientation="landscape">
+            <intent-filter>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN"/>
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>
 -------------------------------
