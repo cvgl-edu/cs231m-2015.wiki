@@ -76,7 +76,7 @@ public class HelloAndroidActivity extends Activity {
 
 Save the file, and launch the application.
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NoLauncherActivityFound.png["New Activity Class", 50%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NoLauncherActivityFound.png["New Activity Class"]
 
 The Activity was compiled, but the Android Package Manager doesn't know what
 the entry point of our application is. We define the entry point with an
@@ -119,7 +119,7 @@ image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_DebuggerStack.p
 
 image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_DebuggerVariables.png["Debugger variables", 75%]
 
-We forgot to call the parent class from the onCreate method. We shall add it
+We didn't call the onCreate method on the parent class. Let's add that call
 and try again:
 
 
