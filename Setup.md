@@ -12,13 +12,15 @@ This guide describes three ways to get started. You should select one based on y
 
 ## TADP
 
-**Note:** *The latest version of TADP does not work correctly on Mac OS X Yosemite (v10.10). Please follow the alternate instructions provided for Yosemite in this guide.*
+**Note:** *The latest version of TADP does not work correctly on Mac OS X 10.10 (Yosemite). Please follow the alternate instructions provided for Yosemite in this guide.*
 
 [Download and install TADP](https://developer.nvidia.com/tegra-android-development-pack). You will have to sign up for an Nvidia developer account first. Currently, these are manually processed and approved, so you should start early.
 
 The default TADP installation contains everything you'll need for this course (Eclipse, ADT, Android SDKs, NDK, OpenCV).
 
-## Mac OS X Yosemite
+## Mac OS X (Yosemite)
+
+**Note:** *For earlier versions of Mac OS X, including Mavericks, TADP should work just fine*.
 
 ### Step 1: Java
 
