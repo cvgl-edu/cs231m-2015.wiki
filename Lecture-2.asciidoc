@@ -336,3 +336,202 @@ the external storage.
 
 </manifest>
 -------------------------------
+
+## Part 4: Long running tasks
+
+In this part we will look at how to run long running tasks asynchronously. First,
+let's write a function that will take a long time execute and see what happens
+if we run it on the main application thread.
+
+[source,java]
+-------------------------------
+private void longRunningTask( long taskDurationInMs )
+{
+  long startTime = System.currentTimeMillis();
+  mMainText.append("Started long running task at" + startTime +"\n");
+
+  long currentTime = startTime;
+  do
+  {
+    try {
+      Thread.sleep( taskDurationInMs );
+    } catch (InterruptedException e) {
+    }
+
+    currentTime = System.currentTimeMillis();
+
+  } while ( currentTime < startTime + taskDurationInMs );
+
+  mMainText.append("Ended long running task at" + currentTime +"\n");
+}
+-------------------------------
+
+Modify the `OnClickListener` of Button 2, make it call this long running task with
+a duration of 6000 ms, and launch the app. You should notice that when you
+press Button 2 the UI becomes sluggish and doesn't respond well.
+
+Ideally we would like to run the long running tasks on a separate thread so that
+the UI keeps responsive. Let's create a separate thread to run our long task.
+Add a variable of type `Thread mWorkerThread;` and then modify the `OnClickListener`
+to create and start the thread:
+
+[source,java]
+-------------------------------
+mButton2.setOnClickListener( new OnClickListener() {
+
+  @Override
+  public void onClick(View v) {
+    mMainText.append("Button 2 was pressed!\n");
+    Log.i(TAG, "Button 2 was pressed");
+    logMessage("Button 2 was pressed");
+    mWorkerThread = new Thread ( new Runnable() {
+
+      @Override
+      public void run() {
+        longRunningTask(6000);
+      };
+    });
+    mWorkerThread.start();
+  }
+});
+-------------------------------
+
+Run the code. What happened?
+
+The application crashed. The reason for the crash can be found by looking at
+the logcat output. Android is complaining that we are trying to update a `View`
+from a thread that is different from the one that created it. The culprit here
+is the line that calls `mMainText.append` inside long running task.
+
+To solve this problem, we need to create a `Handler` that will receive
+messages from worker threads and execute actions on the main thread.
+
+Let's add a `Handler` class variable:
+
+[source,java]
+-------------------------------
+private Handler mHandler;
+
+private final static int MSG_ASYNC_TASK_STARTED = 0;
+private final static int MSG_ASYNC_TASK_COMPLETED = 1;
+-------------------------------
+
+Now, let's create a `Handler.Callback` that we will pass on creation to
+the `Handler`. Note that this function will modify the UI components.
+
+[source,java]
+-------------------------------
+private Handler.Callback mHandlerCallback = new Handler.Callback() {
+
+		@Override
+		public boolean handleMessage(Message msg) {
+
+			long currentTime = System.currentTimeMillis();
+			switch( msg.what )
+			{
+			case MSG_ASYNC_TASK_STARTED:
+				mMainText.append("Async task started at " + currentTime + "\n");
+				return true;
+			case MSG_ASYNC_TASK_COMPLETED:
+				mMainText.append("Async task ended at " + currentTime + "\n");
+				return true;
+			default:
+				// The message was not handled, return false
+				return false;
+			}
+		}
+	};
+-------------------------------
+
+We now create the `Handler` instance during `onCreate`:
+
+[source,java]
+-------------------------------
+@Override
+public void onCreate(Bundle settings) {
+
+  setContentView(R.layout.main_layout);
+
+  mLogWriter = openLogFile();
+  mHandler = new Handler(mHandlerCallback);
+
+  ...
+-------------------------------
+
+and change the long running task to post messages to the `Handler`:
+[source,java]
+-------------------------------
+private void longRunningTask( long taskDurationInMs )
+{
+  long startTime = System.currentTimeMillis();
+  mHandler.sendEmptyMessage(MSG_ASYNC_TASK_STARTED);
+
+  long currentTime = startTime;
+  do
+  {
+    try {
+      Thread.sleep( taskDurationInMs );
+    } catch (InterruptedException e) {
+    }
+
+    currentTime = System.currentTimeMillis();
+
+  } while ( currentTime < startTime + taskDurationInMs );
+
+  mHandler.sendEmptyMessage(MSG_ASYNC_TASK_COMPLETED);
+}
+-------------------------------
+
+We are ready to launch. Run the app and see how responsive it is after
+pressing 'Button 2'. The final task for this part is to add a progress dialog
+to show a message on the screen. Add a new `ProgressDialog` variable and
+create an instance of a `ProgressDialog` object.
+
+[source,java]
+-------------------------------
+...
+private Handler mHandler;
+private ProgressDialog mProgress;
+
+
+@Override
+public void onCreate(Bundle settings) {
+
+  setContentView(R.layout.main_layout);
+  mLogWriter = openLogFile();
+  mHandler = new Handler(mHandlerCallback);
+  mProgress = new ProgressDialog(this);
+...
+-------------------------------
+
+Then modify the handler callback to show and dismiss the progress dialog:
+
+[source,java]
+-------------------------------
+private Handler.Callback mHandlerCallback = new Handler.Callback() {
+
+		@Override
+		public boolean handleMessage(Message msg) {
+
+			long currentTime = System.currentTimeMillis();
+			switch( msg.what )
+			{
+			case MSG_ASYNC_TASK_STARTED:
+				mMainText.append("Async task started at " + currentTime + "\n");
+				mProgress.setTitle("Running async task");
+				mProgress.setMessage("Wait...");
+				mProgress.show();
+				return true;
+			case MSG_ASYNC_TASK_COMPLETED:
+				mMainText.append("Async task ended at " + currentTime + "\n");
+				mProgress.dismiss();
+				return true;
+			default:
+				// The message was not handled, return false
+				return false;
+			}
+		}
+	};
+-------------------------------
+
+Run the app and see the dialog showing up when pressing `Button 2`
