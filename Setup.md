@@ -20,7 +20,7 @@ The default TADP installation contains everything you'll need for this course (E
 
 ## Mac OS X Yosemite
 
-### Step 1
+### Step 1: Java
 
 First, make sure you have the latest Java runtime. To check your current runtime version, execute this command in Terminal:
 
@@ -32,9 +32,13 @@ You should expect to see an output similar to this:
 
 If the version displayed isn't at least v1.7, or if you don't have a JVM installed, first [download and install the latest JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 
-### Step 2
+### Step 2: Android Dev Tools
 
-Download the custom Android dev package.
+Download and extract the [Android dev tools archive for Yosemite](http://web.stanford.edu/class/cs231m/tools/android-dev-tools.zip).
+
+### Step 3: SDK Path
+
+Launch Eclipse. It will ask you for the Android SDK path. If prompted, select "Existing SDK" (and not "Install new..."). Set the Android SDK path to the extracted folder ``android-sdk-macosx``.
 
 ## TADP Linux VM
 
