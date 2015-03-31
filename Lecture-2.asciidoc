@@ -17,9 +17,9 @@ To create a new Android Application Project, in Eclipse choose
 File -> New -> Android Applicatipn Project. Fill the wizard out with the
 following values for an application using Android 5.0 SDK APIs:
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep1.png["New Android App", 60%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep1.png["New Android App",width=500]
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep2.png["New Android App", 60%]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/Part1_NewAndroidAppStep2.png["New Android App", width=500]
 
 After the second screen, click Finish to have the wizard generate your
 skeleton code.
