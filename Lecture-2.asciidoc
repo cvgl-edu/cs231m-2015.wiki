@@ -1,17 +1,15 @@
-# Introduction to Android development
+= Introduction to Android development
 
-In this lecture we will cover the basics of Android development. We will:
+:numbered:
+:toc: macro
+:source-highlighter: pygments
 
-1. Create a new Android Application project, add an activity, launch the activity
-and debug.
 
-2. Create a basic UI with buttons and post messages to logcat.
+toc::[]
 
-3. Create and write to a log file.
+In this lecture we will cover some basics of Android development.
 
-4. Launch long tasks to run asynchronously.
-
-## Part 1: Create a new Android Application Project
+== Create a new Android Application Project
 
 To create a new Android Application Project, in Eclipse choose
 File -> New -> Android Applicatipn Project. Fill the wizard out with the
@@ -49,7 +47,7 @@ Take a look at the AndroidManifest.xml, it describes your application.
 </manifest>
 -------------------------------
 
-### Create an Activity
+=== Create an Activity
 
 An Activity contains your user interface components. We will now create a very
 simple Activity that we will launch on the device to show the text "Hello Android!".
@@ -62,8 +60,7 @@ Now, open the newly created java source file, and add the following code:
 [source,java]
 -------------------------------
 public class HelloAndroidActivity extends Activity {
-
-	@Override
+@Override
 	protected void onCreate(Bundle savedInstanceState) {
 
 		TextView txtView = new TextView(this);
@@ -140,7 +137,13 @@ public class HelloAndroidActivity extends Activity {
 }
 -------------------------------
 
-## Part 2: Add UI elements using layouts
+=== References
+* http://developer.android.com/guide/topics/manifest/manifest-intro.html[App Manifest]
+* http://developer.android.com/guide/components/intents-filters.html[Intents and Intent filters]
+* http://developer.android.com/reference/android/app/Activity.html[Activity class reference]
+
+
+== Add UI elements using layouts
 
 We will now create a set of layouts to arrange a pair of buttons and the text view.
 
@@ -241,7 +244,10 @@ public class HelloAndroidActivity extends Activity {
 }
 -------------------------------
 
-## Part 3: Write to a log file
+=== References
+* http://developer.android.com/guide/topics/ui/declaring-layout.html[Android layout]
+
+== Write to a log file
 
 First, we are going to create a method to create a log file. Pay attention
 to how we find where to create the file, and then print to the log the file
@@ -337,7 +343,10 @@ the external storage.
 </manifest>
 -------------------------------
 
-## Part 4: Long running tasks
+=== References
+* http://developer.android.com/guide/topics/security/permissions.html[Android system permissions]
+
+== Execute long running tasks on a separate thread
 
 In this part we will look at how to run long running tasks asynchronously. First,
 let's write a function that will take a long time execute and see what happens
@@ -535,3 +544,11 @@ private Handler.Callback mHandlerCallback = new Handler.Callback() {
 -------------------------------
 
 Run the app and see the dialog showing up when pressing `Button 2`
+
+=== References
+* http://developer.android.com/reference/java/lang/Thread.html[Thread class reference]
+* http://developer.android.com/reference/android/os/Handler.html[Handler class reference]
+* http://developer.android.com/reference/android/app/ProgressDialog.html[ProgressDialog class reference]
+
+=== See also
+* http://developer.android.com/reference/android/os/AsyncTask.html[AsyncTask class reference]
