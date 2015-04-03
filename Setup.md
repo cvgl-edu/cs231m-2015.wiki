@@ -7,7 +7,7 @@ This document will guide you through the process of setting up your environment 
 This guide describes three ways to get started. You should select one based on your preference and OS:
 
 1. **TADP**: The easiest way to get started is to install Nvidia's Tegra Android Development Pack (TADP). It's available for Linux, Mac OS X, and Windows.
-2. **Mac OS X Yosemite**: If you're using Mac OS X Yosemite 10.10 (the latest version at the time of writing), you should follow this section as TADP doesn't fully support it yet.
+2. **Mac OS X**: If you're using Mac OS X (10.9+) (the latest version at the time of writing), you should follow this section as TADP doesn't fully support it yet.
 3. **TADP VM**: An Ubuntu 14.04 virtual machine with TADP pre-installed.
 
 ## TADP
@@ -18,9 +18,7 @@ This guide describes three ways to get started. You should select one based on y
 
 The default TADP installation contains everything you'll need for this course (Eclipse, ADT, Android SDKs, NDK, OpenCV).
 
-## Mac OS X (Yosemite)
-
-**Note:** *For earlier versions of Mac OS X, including Mavericks, TADP should work just fine*.
+## Mac OS X
 
 ### Step 1: Java
 
