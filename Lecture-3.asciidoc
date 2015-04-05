@@ -245,13 +245,13 @@ Converting your Eclipse project to C/C++ project allows you to build both
 Java and native code. To convert your project, first open the C++
 perspective in Eclipse:
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/OpenPerspective.png["OpenPerspective", width=500]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/OpenPerspective.png["OpenPerspective"]
 
 Once you have switched to the C/C++ perspective, goto File -> New -> Convert to C/C++
 project and select the project that you are converting. In the dialog that
 follows, select 'Makefile project' and 'Android GCC':
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/AddCNature.png["Add C Nature", width=500]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/AddCNature.png["Add C Nature"]
 
 Now, whenever you click on the 'Build' button, your native code will be compiled.
 This behavior is different from the Java perspective, in which the code is
@@ -399,7 +399,7 @@ want to debug your native code, you will need to add the 'NDK_DEBUG=1' build
 option. To do this, right-click on the project, choose 'Properties->C/C++ Build',
 and add the 'NDK_DEBUG=1' option as shown below:
 
-image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/NDKDEBUG.png["C++ Build Options", width=500]
+image::https://github.com/cvgl-edu/cs231m-2015/wiki/images/NDKDEBUG.png["C++ Build Options"]
 
 Note that the native code debugger is different from the Java debugger. It is
 a different instance. When launching an application for native debugging, you
