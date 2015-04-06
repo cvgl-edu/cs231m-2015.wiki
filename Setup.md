@@ -34,7 +34,7 @@ If the version displayed isn't at least v1.7, or if you don't have a JVM install
 
 ### Step 2: Android Dev Tools
 
-Download and extract the [Android dev tools archive for Yosemite](http://web.stanford.edu/class/cs231m/tools/android-dev-tools.zip).
+Download and extract the [Android dev tools archive for Mac OS X](http://web.stanford.edu/class/cs231m/tools/android-dev-tools.zip).
 
 ### Step 3: SDK Path
 
