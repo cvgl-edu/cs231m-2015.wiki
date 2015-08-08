@@ -244,8 +244,6 @@ Machine. These are the steps to add native code to your Android application:
 Converting your Eclipse project to C/C++ project allows you to build both
 Java and native code. 
 
-Right-click on your project and click Android Tools -> Add Native Support...
-
 Then, to convert your project, first open the C++
 perspective in Eclipse:
 
